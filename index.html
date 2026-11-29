@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plotline | Real Estate Listings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <header>
+    <div class="topbar">
+      <a href="#top" class="brand">Plot<span>line</span></a>
+      <nav>
+        <a href="#summarySection">Summary</a>
+        <a href="#formSection">Add listing</a>
+        <a href="#filterSection">Search</a>
+        <a href="#listingsSection">Listings</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <h1>Plotline</h1>
+      <p>Add, search and track properties from draft to sold</p>
+    </div>
+  </header>
+
+  <!-- Success / error message bar (filled by JavaScript) -->
+  <div id="message" class="message"></div>
+
+  <div class="container">
+
+    <!-- 1. Dashboard / summary -->
+    <section id="summarySection">
+      <h2>Summary</h2>
+      <div class="summary">
+        <div class="box"><span id="totalCount">0</span><p>Total</p></div>
+        <div class="box"><span id="draftCount">0</span><p>Draft</p></div>
+        <div class="box"><span id="activeCount">0</span><p>Active</p></div>
+        <div class="box"><span id="offerCount">0</span><p>Under offer</p></div>
+        <div class="box"><span id="soldCount">0</span><p>Sold</p></div>
+      </div>
+      <p>Total value of active and under offer listings: <b id="totalValue">₹0</b></p>
+    </section>
+
+    <!-- 2. Form to add or update a listing -->
+    <section id="formSection">
+      <h2 id="formTitle">Add a listing</h2>
+      <form id="listingForm" novalidate>
+        <div class="row">
+          <label>Title
+            <input type="text" id="title" placeholder="e.g. 3 BHK flat near park">
+            <span class="error" id="titleError"></span>
+          </label>
+          <label>Category
+            <select id="category">
+              <option>Apartment</option>
+              <option>House</option>
+              <option>Villa</option>
+              <option>Plot</option>
+              <option>Commercial</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>City
+            <input type="text" id="city" placeholder="e.g. Ludhiana">
+            <span class="error" id="cityError"></span>
+          </label>
+          <label>Price (₹)
+            <input type="number" id="price" placeholder="e.g. 5000000">
+            <span class="error" id="priceError"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Area (sq ft)
+            <input type="number" id="area" placeholder="e.g. 1200">
+            <span class="error" id="areaError"></span>
+          </label>
+          <label>Bedrooms
+            <input type="number" id="bedrooms" placeholder="e.g. 3">
+            <span class="error" id="bedroomsError"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Agent phone
+            <input type="text" id="phone" placeholder="10 digit number">
+            <span class="error" id="phoneError"></span>
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="0">Draft</option>
+              <option value="1">Active</option>
+              <option value="2">Under offer</option>
+              <option value="3">Sold</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" id="saveBtn">Add listing</button>
+        <button type="button" id="cancelBtn" class="grey">Cancel</button>
+      </form>
+    </section>
+
+    <!-- 3. Search and filters -->
+    <section id="filterSection">
+      <h2>Search and filter</h2>
+      <div class="row">
+        <label>Search
+          <input type="text" id="searchBox" placeholder="Search by title or city">
+        </label>
+        <label>Category
+          <select id="filterCategory">
+            <option value="All">All</option>
+            <option>Apartment</option>
+            <option>House</option>
+            <option>Villa</option>
+            <option>Plot</option>
+            <option>Commercial</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="filterStatus">
+            <option value="All">All</option>
+            <option value="0">Draft</option>
+            <option value="1">Active</option>
+            <option value="2">Under offer</option>
+            <option value="3">Sold</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Min price (₹)
+          <input type="number" id="minPrice" placeholder="e.g. 2000000" min="0">
+        </label>
+        <label>Max price (₹)
+          <input type="number" id="maxPrice" placeholder="e.g. 10000000" min="0">
+          <span class="error" id="priceRangeError"></span>
+        </label>
+      </div>
+      <button type="button" id="clearBtn" class="grey">Clear filters</button>
+    </section>
+
+    <!-- 4. Listings -->
+    <section id="listingsSection">
+      <h2>Listings</h2>
+      <p id="resultCount"></p>
+      <div id="listings"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Made for CSE-326 coursework using HTML, CSS and JavaScript</p>
+
+    <p>Made by Om Prabhat Singh and Ankita Yadav
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
