@@ -1,0 +1,317 @@
+/* Basic reset and page style */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f2f4f7;
+  color: #222;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+header {
+  background-color: #1f3a5f;
+  color: white;
+  text-align: center;
+}
+
+/* Top bar with the site name and links */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.brand {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.brand span {
+  color: #f5b942;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  margin-left: 16px;
+  opacity: 0.85;
+}
+
+header nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.hero {
+  padding: 25px 10px 30px 10px;
+}
+
+.hero h1 {
+  margin: 0 0 6px 0;
+  font-size: 36px;
+}
+
+.hero p {
+  margin: 0;
+}
+
+/* Keep section titles clear of the message bar when jumping to them */
+section {
+  scroll-margin-top: 55px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+section {
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #1f3a5f;
+}
+
+/* Summary boxes */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.box {
+  flex: 1;
+  min-width: 100px;
+  background-color: #e8eef7;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.box span {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.box p {
+  margin: 5px 0 0 0;
+}
+
+/* Form */
+.row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+label {
+  flex: 1;
+  display: block;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+button {
+  background-color: #1f3a5f;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+button.grey {
+  background-color: #777;
+}
+
+/* Error text under each field */
+.error {
+  display: block;
+  color: #c0392b;
+  font-size: 12px;
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+/* Red border on a field with a problem */
+input.invalid,
+select.invalid {
+  border-color: #c0392b;
+  background-color: #fff5f5;
+}
+
+/* Message bar at the top of the page (stays visible while scrolling) */
+.message {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 12px 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.message.success {
+  display: block;
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.message.error {
+  display: block;
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.message.info {
+  display: block;
+  background-color: #d6e4ff;
+  color: #1f3a5f;
+}
+
+/* Listing cards */
+#listings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  width: calc(33.33% - 10px);
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.card h3 {
+  margin: 0 0 5px 0;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+.badge {
+  display: inline-block;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* Progress bar on each card */
+.progress {
+  background-color: #ddd;
+  height: 8px;
+  border-radius: 4px;
+  margin: 4px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.stage {
+  font-size: 12px;
+  color: #555;
+}
+
+/* One colour for each status */
+.status0 { background-color: #777; }
+.status1 { background-color: #1f5fd8; }
+.status2 { background-color: #d98a00; }
+.status3 { background-color: #1a8a5a; }
+
+.card select {
+  width: auto;
+  padding: 4px;
+}
+
+.card button {
+  padding: 5px 10px;
+  margin-top: 6px;
+}
+
+.delete {
+  background-color: #c23a2b;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #555;
+}
+
+/* Tablet: 2 cards per row */
+@media (max-width: 800px) {
+  .card {
+    width: calc(50% - 8px);
+  }
+}
+
+/* Phone: 1 card per row, form fields stacked */
+@media (max-width: 550px) {
+  .topbar {
+    justify-content: center;
+  }
+
+  header nav a {
+    margin: 0 8px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
