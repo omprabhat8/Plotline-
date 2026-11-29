@@ -14,7 +14,7 @@ browser using localStorage, so no backend is needed.
 - Responsive design
 
 ## Tech
-HTML, CSS and vanilla JavaScript
+HTML, CSS and JavaScript
 
 ## Run
 Open `index.html` in a browser, or use the VS Code Live Server extension.
