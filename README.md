@@ -11,6 +11,7 @@ browser using localStorage, so no backend is needed.
 - Filter by category, status and price range
 - Status progress bar on every listing
 - Summary dashboard with total value of active listings
+- Emi Calculator
 - Responsive design
 
 ## Tech
