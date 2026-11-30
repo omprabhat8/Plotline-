@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-
   <header>
     <div class="topbar">
       <a href="#top" class="brand">Plot<span>line</span></a>
@@ -23,11 +22,8 @@
       <p>Add, search and track properties from draft to sold</p>
     </div>
   </header>
-
   <div id="message" class="message"></div>
-
   <div class="container">
-
     <!--1.Dashboard-->
     <section id="summarySection">
       <h2>Summary</h2>
@@ -40,7 +36,6 @@
       </div>
       <p>Total value of active and under offer listings: <b id="totalValue">₹0</b></p>
     </section>
-
     <!--2.Form to add or update a listing-->
     <section id="formSection">
       <h2 id="formTitle">Add a listing</h2>
@@ -97,12 +92,10 @@
             </select>
           </label>
         </div>
-
         <button type="submit" id="saveBtn">Add listing</button>
         <button type="button" id="cancelBtn" class="grey">Cancel</button>
       </form>
     </section>
-
     <!--3.Search and filters-->
     <section id="filterSection">
       <h2>Search and filter</h2>
@@ -141,23 +134,40 @@
       </div>
       <button type="button" id="clearBtn" class="grey">Clear filters</button>
     </section>
-
     <!--4.Listings-->
     <section id="listingsSection">
       <h2>Listings</h2>
       <p id="resultCount"></p>
       <div id="listings"></div>
     </section>
-
   </div>
-
+  <!--5.Emi Calculator-->
+  <section id="emiSection">
+  <h2>EMI calculator</h2>
+  <div class="row">
+    <label>Property price (₹)
+      <input type="number" id="emiPrice" placeholder="e.g. 5000000">
+    </label>
+    <label>Down payment (%)
+      <input type="number" id="emiDown" value="20">
+    </label>
+  </div>
+  <div class="row">
+    <label>Interest rate (% per year)
+      <input type="number" id="emiRate" value="8.5" step="0.1">
+    </label>
+    <label>Loan duration (years)
+      <input type="number" id="emiYears" value="20">
+    </label>
+  </div>
+  <button type="button" id="emiBtn">Calculate EMI</button>
+  <p id="emiResult"></p>
+</section>
   <footer>
     <p>Made for CSE-326 coursework using HTML, CSS and JavaScript</p>
-
     <p>Made by Om Prabhat Singh and Ankita Yadav
     </p>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
