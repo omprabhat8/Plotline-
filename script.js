@@ -335,8 +335,7 @@ for (var i = 0; i < listings.length; i++) {
     }
   }
   listings = remaining;
-
-  //If we were editing this listing, clear the form
+//If we were editing this listing, clear the form
   if (editingId === id) {
     resetForm();
   }
@@ -368,6 +367,43 @@ for (var f = 0; f < fieldNames.length; f++) {
     this.classList.remove("invalid");
     document.getElementById(this.id + "Error").textContent = "";
   });
+  }
+//EMI calculator 
+//EMI = P x r x (1+r)^n / ((1+r)^n - 1)
+//P=loan amount,r=monthly interest rate,n = number of months
+function calculateEMI() {
+  var price = Number(document.getElementById("emiPrice").value);
+  var down = Number(document.getElementById("emiDown").value);
+  var rate = Number(document.getElementById("emiRate").value);
+  var years = Number(document.getElementById("emiYears").value);
+  var result = document.getElementById("emiResult");
+  if (price <= 0) {
+    showMessage("Enter a property price greater than 0.", "error");
+    return;
+  }
+  if (down < 0 || down >= 100) {
+    showMessage("Down payment must be from 0 to less than 100 percent.", "error");
+    return;
+  }
+  if (rate < 0 || years <= 0) {
+    showMessage("Enter a valid interest rate and loan duration.", "error");
+    return;
+  }
+  var loan = price - (price * down / 100);
+  var months = years * 12;
+  var monthlyRate = rate / 12 / 100;
+  var emi;
+  if (monthlyRate === 0) {
+    emi = loan / months; // no interest
+  } else {
+    var power = Math.pow(1 + monthlyRate, months);
+    emi = loan * monthlyRate * power / (power - 1);
+  }
+  var totalPayable = emi * months;
+  var totalInterest = totalPayable - loan;
+  result.textContent = "Monthly EMI: " + formatPrice(Math.round(emi)) +
+    " | Loan amount: " + formatPrice(Math.round(loan)) +
+    " | Total interest: " + formatPrice(Math.round(totalInterest));
 }
 // Starts the page
 loadData();
