@@ -361,6 +361,10 @@ document.getElementById("filterCategory").addEventListener("change", showListing
 document.getElementById("filterStatus").addEventListener("change", showListings);
 document.getElementById("minPrice").addEventListener("input", showListings);
 document.getElementById("maxPrice").addEventListener("input", showListings);
+document.getElementById("listingForm").addEventListener("submit", saveListing);
+document.getElementById("cancelBtn").addEventListener("click", resetForm);
+document.getElementById("clearBtn").addEventListener("click", clearFilters);
+document.getElementById("searchBox").addEventListener("input", showListings);
 //When the user starts typing in a field, removes its error
 for (var f = 0; f < fieldNames.length; f++) {
   document.getElementById(fieldNames[f]).addEventListener("input", function () {
